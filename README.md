@@ -44,6 +44,12 @@ Every image on the page is a file in `photos/`, named for what it should show. E
 | `dispenser-low-volume-solid-concept-sketch.jpg` | Dispensers carousel (in planning) | Tall |
 | `dispenser-high-volume-liquid-tank-and-pump.jpg` | Dispensers carousel | Tall |
 | `dispenser-low-volume-liquid-trays-and-syringe.jpg` | Dispensers carousel | Tall |
+| `dish-sandwich-bread.jpg` | Example dishes carousel | Wide 4:3, ~1280×960 or larger |
+| `dish-chocolate-chip-cookies.jpg` | Example dishes carousel | Wide 4:3, ~1280×960 or larger |
+| `dish-flatbread-pizza-crust.jpg` | Example dishes carousel | Wide 4:3, ~1280×960 or larger |
+| `dish-dinner-rolls.jpg` | Example dishes carousel | Wide 4:3, ~1280×960 or larger |
+| `dish-soft-pretzels.jpg` | Example dishes carousel | Wide 4:3, ~1280×960 or larger |
+| `dish-buttermilk-biscuits.jpg` | Example dishes carousel | Wide 4:3, ~1280×960 or larger |
 | `mixing-unit.jpg` | Mixing unit slide | Tall |
 | `oven.jpg` | Oven slide | Tall |
 

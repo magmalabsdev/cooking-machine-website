@@ -96,26 +96,59 @@
   /* ---------- Carousels (tabs + arrows drive a scroll-snap track) ---------- */
   document.querySelectorAll("[data-carousel]").forEach(function (root) {
     var track = root.querySelector(".carousel__track");
+    // data-loop: endless carousel. Clone the cards before and after so there is always more to scroll to.
+    var loop = root.hasAttribute("data-loop");
+    var count = track.children.length;
+    if (loop) {
+      var originals = Array.prototype.slice.call(track.children);
+      var before = document.createDocumentFragment();
+      var after = document.createDocumentFragment();
+      [before, after].forEach(function (frag) {
+        originals.forEach(function (el) {
+          var c = el.cloneNode(true);
+          c.setAttribute("aria-hidden", "true");
+          c.querySelectorAll("img").forEach(function (img) { img.alt = ""; });
+          frag.appendChild(c);
+        });
+      });
+      track.insertBefore(before, track.firstChild);
+      track.appendChild(after);
+    }
     var items = track.querySelectorAll(".carousel__item");
     var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
     var prev = root.querySelector("[data-prev]");
     var next = root.querySelector("[data-next]");
     var current = -1;
 
+    // Works for one item per view (slides) and several per view (card rows).
+    function offsetOf(i) {
+      return items[i].offsetLeft - items[0].offsetLeft;
+    }
+    function nearest() {
+      var best = 0;
+      for (var k = 1; k < items.length; k++) {
+        if (Math.abs(offsetOf(k) - track.scrollLeft) < Math.abs(offsetOf(best) - track.scrollLeft)) best = k;
+      }
+      return best;
+    }
+    function updateArrows() {
+      if (loop) return;
+      if (prev) prev.disabled = track.scrollLeft <= 2;
+      if (next) next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+    }
     function render(i) {
+      updateArrows();
       if (i === current) return;
       current = i;
       tabs.forEach(function (t, k) {
         t.setAttribute("aria-selected", k === i ? "true" : "false");
         t.tabIndex = k === i ? 0 : -1;
       });
-      if (prev) prev.disabled = i === 0;
-      if (next) next.disabled = i === items.length - 1;
     }
     function go(i) {
       i = Math.max(0, Math.min(items.length - 1, i));
       // Scrolls the track sideways only; the page itself never moves.
-      track.scrollTo({ left: i * track.clientWidth, behavior: reduceMotion ? "auto" : "smooth" });
+      track.scrollTo({ left: offsetOf(i), behavior: reduceMotion ? "auto" : "smooth" });
       render(i);
     }
 
@@ -134,25 +167,43 @@
         if (tabs[current]) tabs[current].focus();
       });
     }
-    if (prev) prev.addEventListener("click", function () { go(current - 1); });
-    if (next) next.addEventListener("click", function () { go(current + 1); });
+    // Step from where the track actually is, so clamped end positions don't need extra clicks.
+    function step(dir) {
+      if (loop) recenter(); // invisible jump back to the middle copy, so there is always room to move
+      go(nearest() + dir);
+    }
+    if (prev) prev.addEventListener("click", function () { step(-1); });
+    if (next) next.addEventListener("click", function () { step(1); });
 
+    // After scrolling settles, jump by exactly one set of cards so we stay in the middle copy (invisible to the eye).
+    var idle;
+    function recenter() {
+      var w = offsetOf(count);
+      if (track.scrollLeft < w) track.scrollLeft += w;
+      else if (track.scrollLeft >= 2 * w) track.scrollLeft -= w;
+    }
     var ticking = false;
     track.addEventListener("scroll", function () {
+      if (loop) {
+        clearTimeout(idle);
+        idle = setTimeout(recenter, 140);
+      }
       if (ticking) return;
       ticking = true;
       requestAnimationFrame(function () {
         ticking = false;
-        render(Math.round(track.scrollLeft / track.clientWidth));
+        render(nearest());
       });
     }, { passive: true });
 
     // Keep the current item aligned when the window is resized.
     window.addEventListener("resize", function () {
-      track.scrollLeft = current * track.clientWidth;
+      track.scrollLeft = offsetOf(current);
+      updateArrows();
     });
 
-    render(0);
+    if (loop) track.scrollLeft = offsetOf(count);
+    render(loop ? count : 0);
   });
 
   /* ---------- Hex fields (decorative) ---------- */
