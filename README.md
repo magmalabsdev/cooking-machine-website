@@ -31,27 +31,27 @@ Google Forms doesn't return CORS headers, so the page can't read the reply. It s
 
 ## Replacing photos
 
-Every image on the page is a file in `photos/`, named for what it should show. Each one currently holds a bright green placeholder with instructions. To replace one, save your photo over the file **with the same name** (keep the `.jpg` extension). No code changes are needed. Photos are cropped to fill their space, so keep the subject near the middle.
+Every image on the page is a file in `photos/`, named for what it should show. Images not yet supplied show a bright green placeholder with instructions. To replace one, save your photo over the file **with the same name** (keep the same extension). No code changes are needed. Photos are cropped to fill their space, so keep the subject near the middle.
 
 | File | Where | Shape |
 |---|---|---|
-| `hero-full-system-render.jpg` | Top of page, full screen, headline overlaid | Wide 16:9, e.g. 2880×1600. Keep the top third calm and dark. |
+| `hero-full-system-render.png` | Top of page, full screen, headline overlaid | Wide 16:9, e.g. 2880×1600. Keep the top third calm and dark. |
 | `concept-calligraphy-robot-arm-in-kitchen.jpg` | Concept slide 1 | Tall, ~800×1000 or larger |
 | `concept-movable-type-single-purpose-food-machine.jpg` | Concept slide 2 | Tall |
 | `concept-typewriter-ceres-modules-as-one-system.jpg` | Concept slide 3 | Tall |
-| `system-full-width-overview.jpg` | System section, edge to edge | Ultra-wide 21:9, e.g. 2880×1234 |
-| `dispenser-high-volume-solid.jpg` | Dispensers carousel | Tall |
+| `system-full-width-overview.png` | System section, edge to edge | Ultra-wide 21:9, e.g. 2880×1234 |
+| `dispenser-high-volume-solid.png` | Dispensers carousel | Tall |
 | `dispenser-low-volume-solid-concept-sketch.jpg` | Dispensers carousel (in planning) | Tall |
 | `dispenser-high-volume-liquid-tank-and-pump.jpg` | Dispensers carousel | Tall |
-| `dispenser-low-volume-liquid-trays-and-syringe.jpg` | Dispensers carousel | Tall |
+| `dispenser-low-volume-liquid.png` | Dispensers carousel | Tall |
 | `dish-sandwich-bread.jpg` | Example dishes carousel | Wide 4:3, ~1280×960 or larger |
 | `dish-chocolate-chip-cookies.jpg` | Example dishes carousel | Wide 4:3, ~1280×960 or larger |
 | `dish-flatbread-pizza-crust.jpg` | Example dishes carousel | Wide 4:3, ~1280×960 or larger |
 | `dish-dinner-rolls.jpg` | Example dishes carousel | Wide 4:3, ~1280×960 or larger |
 | `dish-soft-pretzels.jpg` | Example dishes carousel | Wide 4:3, ~1280×960 or larger |
 | `dish-buttermilk-biscuits.jpg` | Example dishes carousel | Wide 4:3, ~1280×960 or larger |
-| `mixing-unit.jpg` | Mixing unit slide | Tall |
-| `oven.jpg` | Oven slide | Tall |
+| `mixing-unit.png` | Mixing unit slide | Tall |
+| `oven.png` | Oven slide | Tall |
 
 On phones, the tall photos are shown at 4:3, so the top and bottom are cropped.
 
